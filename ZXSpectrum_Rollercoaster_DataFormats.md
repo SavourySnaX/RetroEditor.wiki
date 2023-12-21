@@ -33,20 +33,20 @@ Screens are comprised of a sequence of packed data packets. The data begins at o
 | 0x13 - 0x13                    | 1              | Screen Attribute byte which is ignored when painting attributes             |
 | 0x14 - 0x14                    | 1              | Screen Attribute byte used when drawing tile row 16                         |
 | 0x15 - 0x19                    | 5              | Overwritten by the game with data from 0xAFFA                               |
-| 0x1A - 0x1A                    | 1              | Level Flags (see [Level Flags 1](ZXSpectrum_Rollercoaster_DataFormats#LevelFlags1)) |
+| 0x1A - 0x1A                    | 1              | Level Flags (see [Level Flags 1](ZXSpectrum_Rollercoaster_DataFormats#Level-Flags-1)) |
 | 0x1B - 0x1B                    | 1              | TODO                                                                        |
-| 0x1C - 0x1C                    | 1              | Level Flags (see [Level Flags 2](ZXSpectrum_Rollercoaster_DataFormats#LevelFlags2)) |
-| 0x1D - 0x1D                    | 1              | Screen Attribute byte used to fill empty screen locations after platforms   |
+| 0x1C - 0x1C                    | 1              | Level Flags (see [Level Flags 2](ZXSpectrum_Rollercoaster_DataFormats#Level-Flags-2)) |
+| 0x1D - 0x1D                    | 1              | Screen Attribute byte used to fill empty screen locations                   |
 | 0x1E - 0x25                    | 8              | TODO                                                                        |
 | 0x26 - 0x26                    | 1              | Screen Attribute byte used for Coaster Track                                |
 | 0x27 - 0x2F                    | 9              | TODO                                                                        |
 | 0x30 - 0x30                    | 1              | Screen Attribute byte for the border colour                                 |
 | 0x31 - 0x38                    | 8              | Pickups (see [Pickups](ZXSpectrum_Rollercoaster_DataFormats#Pickups))       | 
 | 0x39 - 0x42                    | 10             | TODO                                                                        |
-| 0x43 - 0x43                    | 1              | Level Flags (see [Level Flags 3](ZXSpectrum_Rollercoaster_DataFormats#LevelFlags3)) |
+| 0x43 - 0x43                    | 1              | Level Flags (see [Level Flags 3](ZXSpectrum_Rollercoaster_DataFormats#Level-Flags-3)) |
 | 0x44 - 0x45                    | 2              | TODO (used in routine 0x9024 )                                              |
 | 0x46 - 0x7E                    | 57             | TODO                                                                        |
-| 0x7F - 0xFF                    | 129            | Platform Data (see [Platform Data](ZXSpectrum_Rollercoaster_DataFormats#PlatformData)) |
+| 0x7F - 0xFF                    | 129            | Platform Data (see [Platform Data](ZXSpectrum_Rollercoaster_DataFormats#Platform-Data)) |
 
 ### Level Flags 1
 
