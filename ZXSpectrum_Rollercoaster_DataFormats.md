@@ -2,7 +2,7 @@
 
 _Note - This is based on the the original release and has been reverse engineered as part of the editor work_
 
-## Level Data
+# Level Data
 
 Rollercoaster screens are divided into 4 levels. Each level has a number of screens and there are connections to above/below at the far ends of a level. Each level has a number of screens, and each screen contains platforms and enemies.
 
@@ -15,7 +15,7 @@ Rollercoaster screens are divided into 4 levels. Each level has a number of scre
 
 To get to the data for an individual screen use the calculation - _Screen Data Base Address + 256 * screen number_ - e.g. for the second screen of level 1 (the start screen) = 0x6100+256*1 = 0x6200
 
-## Screen Data
+# Screen Data
 
 The visible (game area) is comprised of 256x144 pixels or 32x18 in terms of ZX Spectrum colour attributes. The game copies the 256 bytes of screen data to a temporary buffer at 0x5B00 when ever a new screen is entered, as the game stores some information back into this data.
 
@@ -48,7 +48,7 @@ Screens are comprised of a sequence of packed data packets. The data begins at o
 | 0x46 - 0x7E                    | 57             | TODO                                                                        |
 | 0x7F - 0xFF                    | 129            | Platform Data (see [Platform Data](ZXSpectrum_Rollercoaster_DataFormats#Platform-Data)) |
 
-### Level Flags 1
+## Level Flags 1
 
 | Bit (7==MSB) | Description                                  |
 |--------------|----------------------------------------------|
@@ -58,7 +58,7 @@ Screens are comprised of a sequence of packed data packets. The data begins at o
 
 _If a bit number is present, code has been seen that at least look at its value_
 
-### Level Flags 2
+## Level Flags 2
 
 | Bit (7==MSB) | Description                                  |
 |--------------|----------------------------------------------|
@@ -75,7 +75,7 @@ _If a bit number is present, code has been seen that at least look at its value_
 
 _If a bit number is present, code has been seen that at least look at its value_
 
-### Pickups
+## Pickups
 
 A level contains space for 4 pickups (coin bags), each pickup needs 2 bytes to indicate its location as follows :
 
@@ -86,7 +86,7 @@ A level contains space for 4 pickups (coin bags), each pickup needs 2 bytes to i
 
 This table is repeated for 0x33, 0x35, 0x37 which are the offsets for the start of pickups 2,3 and 4.
 
-### Platform Data
+## Platform Data
 
 _Note the screen is initially cleared with attribute 0x40 before drawing the platforms_
 
@@ -107,7 +107,7 @@ Platform data consists of consecutive blocks rendered by fixed functions, these 
 
 The data begins at offset 0x7F, and offsets for each section are only known by looking at previous sections, so offsets in the data tables below are from the start of their section.
 
-#### Coaster Track
+### Coaster Track
 
 Coaster track (if present) is used to draw the various segments of track in a screen.
 
@@ -143,7 +143,7 @@ A track segment is 4 pixel wide and 1 pixel high (sections that are vertical onl
 | !=0 (bit 7==0) | !=0      | Length A & 0x7F is pixel width of Diagonal Track (Left-Right Bottom->Top)                     |
 | !=0 (bit 7==1) | !=0      | Length A & 0x7F is pixel width of Diagonal Track (Left-Right Top->Bottom)
 
-#### Tile Row 16
+### Tile Row 16
 
 Renders a complete row of tiles at tile row 16.
 
@@ -153,7 +153,7 @@ Renders a complete row of tiles at tile row 16.
 
 If tile index is zero, then this is skipped.
 
-#### Platforms
+### Platforms
 
 Each of the platform styles shares its data format :
 
@@ -172,7 +172,7 @@ If number of platforms is non 0, then the following data is repeated for each on
 | 0x04   | Column in tile grid (32x18) for first tile (0-31 TODO does this wrap?)    |
 
 
-### Tiles
+## Tiles
 
 Tile data is 8x8 pixels in size (8 bytes since its a bitmap).
 
@@ -184,7 +184,7 @@ Some key tile locations :
 |--------------|------------|-----------------|
 | 0x7DC0       | 24         | Coin Bag        |
 
-### Sprites
+## Sprites
 
 TODO
 
