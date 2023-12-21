@@ -268,7 +268,7 @@ The data for a sprite is 15 bytes in size, and is detailed here :
 
 | Offset | Description                                                                     |
 |--------|---------------------------------------------------------------------------------|
-| 0x00   | Unknown (TODO)                                                                  |
+| 0x00   | Flags (see [Sprite Flags](ZXSpectrum_Rollercoaster_DataFormats#Sprite-Flags)    |
 | 0x01   | LoByte of base address of sprites graphics                                      |
 | 0x02   | HiByte of base address of sprites graphics                                      |
 | 0x03   | X position of sprite in pixels                                                  |
@@ -281,7 +281,17 @@ The data for a sprite is 15 bytes in size, and is detailed here :
 | 0x0A   | LoByte of frame offset                                                          |
 | 0x0B   | HiByte of frame offset                                                          |
 | 0x0C   | Unknown (TODO)                                                                  |
-| 0x0D   | Unknown (TODO)                                                                  |
-| 0x0E   | Unknown (TODO)                                                                  |
+| 0x0D   | Range A (sprite moves between these values if both are non 0? )                 |
+| 0x0E   | Range B (sprite moves between these values if both are non 0? )                 |
 
  Sprite graphics for a frame are done by _Current Frame * frame offset + base address_.
+
+### Sprite Flags
+
+| Bit (7==MSB) | Description                                  |
+|--------------|----------------------------------------------|
+| 0            | Stop Movement                                |
+| 3            | Half Speed (1 pixel vs 2?)                   |
+| 4            | Move Horizontally (defaults to vertical)     |
+
+_If a bit number is present, code has been seen that at least look at its value_
