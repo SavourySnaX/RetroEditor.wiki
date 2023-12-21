@@ -262,7 +262,26 @@ Some key tile locations :
 
 This is work in progress, there are a number of things to unpack with sprites, some might be hardwired, others might have flexibility  (hippo,horizontal platform in first room).
 
+Sprites that are defined by MapOffset 0x09-0x0B are detailed here : If the count at 0x09 is non zero, then the data pointer (low byte at 0x0A and high byte at 0x0B) points to consecutive data for those sprites. 
 
+The data for a sprite is 15 bytes in size, and is detailed here : 
 
-TODO
+| Offset | Description                                                                     |
+|--------|---------------------------------------------------------------------------------|
+| 0x00   | Unknown (TODO)                                                                  |
+| 0x01   | LoByte of base address of sprites graphics                                      |
+| 0x02   | HiByte of base address of sprites graphics                                      |
+| 0x03   | X position of sprite in pixels                                                  |
+| 0x04   | Y position of sprite in pixels                                                  |
+| 0x05   | Screen Attribute byte for sprite colour - If == 0x63 then no colour used        |
+| 0x06   | Unknown (TODO)                                                                  |
+| 0x07   | Current Frame                                                                   |
+| 0x08   | Width in pixels/8                                                               |
+| 0x09   | Height in pixels                                                                |
+| 0x0A   | LoByte of frame offset                                                          |
+| 0x0B   | HiByte of frame offset                                                          |
+| 0x0C   | Unknown (TODO)                                                                  |
+| 0x0D   | Unknown (TODO)                                                                  |
+| 0x0E   | Unknown (TODO)                                                                  |
 
+ Sprite graphics for a frame are done by _Current Frame * frame offset + base address_.
