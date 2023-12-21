@@ -260,5 +260,9 @@ Some key tile locations :
 
 ## Sprites
 
+This is work in progress, there are a number of things to unpack with sprites, some might be hardwired, others might have flexibility  (hippo,horizontal platform in first room).
+
+
+
 TODO
 
