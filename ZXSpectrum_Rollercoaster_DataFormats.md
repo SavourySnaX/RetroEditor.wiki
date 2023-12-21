@@ -102,8 +102,8 @@ Platform data consists of consecutive blocks rendered by fixed functions, these 
 | [Platforms Diagonal SE](ZXSpectrum_Rollercoaster_DataFormats#Platforms) |
 | [Large Tiles Horizontal](ZXSpectrum_Rollercoaster_DataFormats#Large-Tiles) |
 | [Large Tiles Vertical](ZXSpectrum_Rollercoaster_DataFormats#Large-Tiles) |
-| Attribute byte Block    |
-| Render Sign             |
+| [Attribute byte Block](ZXSpectrum_Rollercoaster_DataFormats#Attribute-Block) |
+| [Sign](ZXSpectrum_Rollercoaster_DataFormats#Sign) |
 
 The data begins at offset 0x7F, and offsets for each section are only known by looking at previous sections, so offsets in the data tables below are from the start of their section.
 
@@ -191,8 +191,54 @@ If number of large tiles is non 0, then the following data is repeated for each 
 | 0x04   | Height of Large Tile in pixels                                                  |
 | 0x05   | Screen Attribute byte for colour of large tile                                  |
 
+The bitmap for large tiles is stored consecutively as a bitmap.
+
 Large Tiles graphic data is ExclusiveOred with the screen bitmap, and their colour attributes are applied after. Note if the current screen attribute for a location to paint colour to, matches either of the bytes in Screen Data +0x12/+0x13 then the attribute is not overwritten with the colour of the
 large tile.
+
+### Attribute Block
+
+This block allows painting of just colours to the screen, for instance, the multicoloured huts are rendered using this method :
+
+| Offset | Description                                                          |
+|--------|----------------------------------------------------------------------|
+| 0x00   | Number of Screen Attribute blocks                                    |
+
+If number of blocks is non 0, then the following data is repeated for each one :
+
+| Offset | Description                                                                     |
+|--------|---------------------------------------------------------------------------------|
+| 0x00   | LoByte of attribute data Address                                                |
+| 0x01   | HiByte of attribute data Address                                                |
+| 0x03   | Width of Block to paint in pixels/8                                             |
+| 0x04   | Height of Block to paint in pixels/8                                            |
+| 0x05   | Column in tile grid (32x18) for first block (0-31 TODO does this wrap?)         |
+| 0x06   | Row in tile grid (32x18) for first block (0-17 TODO does this wrap?)            |
+
+The attribute colour data is stored consecutively.
+
+The colour attributes are painted with the same rules as for Large tiles ie. if the current screen attribute for a location to paint colour to, matches either of the bytes in Screen Data +0x12/+0x13 then the attribute is not overwritten with the colour.
+
+### Sign
+
+A single sign (it doesn't have to be a sign, its a WxH block of tiles with a single colour. 
+
+| Offset | Description                                                          |
+|--------|----------------------------------------------------------------------|
+| 0x00   | Width (bit 7 indicates format - bits 6-0 are width in pixels/8)      |
+
+TODO-Look at what bit 7=0 means, since its unused, but there is a code path to handle it.
+
+If Width byte is non 0 and the format bit is set, the following data will be present :
+
+| Offset | Description                                                                     |
+|--------|---------------------------------------------------------------------------------|
+| 0x00   | Screen Attribute Byte of Sign                                                   |
+| 0x01   | Height of sign in pixels/8                                                      |
+| 0x02   | Column in tile grid (32x18) for first block (0-31 TODO does this wrap?)         |
+| 0x03   | Row in tile grid (32x18) for first block (0-17 TODO does this wrap?)            |
+| 0x04+  | Tile Index (Width*Height count of tiles)                                        |
+
 
 ## Tiles
 
