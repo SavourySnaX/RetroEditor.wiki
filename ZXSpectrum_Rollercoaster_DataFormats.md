@@ -88,8 +88,85 @@ This table is repeated for 0x33, 0x35, 0x37 which are the offsets for the start 
 
 ### Platform Data
 
-TODO
+_Note the screen is initially cleared with attribute 0x40 before drawing the platforms_
+
+Platform data consists of consecutive blocks rendered by fixed functions, these are ordered as follows and each block is optional :
+
+| Fixed Function Renderer |
+|-------------------------|
+| [Coaster Track](ZXSpectrum_Rollercoaster_DataFormats#Coaster-Track) |
+| [Tile Row 16](ZXSpectrum_Rollercoaster_DataFormats#Tile-Row-16) |
+| Platforms Vertical      |
+| Platforms Horizontal    |
+| Platforms Diagonal NE   |
+| Platforms Diagonal SE   |
+| Large Tiles Horizontal  |
+| Large Tiles Vertical    |
+| Attribute byte Block    |
+| Render Sign             |
+
+The data begins at offset 0x7F, and offsets for each section are only known by looking at previous sections, so offsets in the data tables below are from the start of their section.
+
+#### Coaster Track
+
+Coaster track (if present) is used to draw the various segments of track in a screen.
+
+| Offset | Description                                             |
+|--------|---------------------------------------------------------| 
+| 0x00   | number of tracks                                        |
+| 0x01   | unused (but present even if number of tracks==0)        |
+
+If coaster tracks are present (non 0 number of tracks), each track follows :
+
+| Offset | Description                                             |
+|--------|---------------------------------------------------------| 
+| 0x00   | X initial position in pixels                            |
+| 0x01   | Y initial position in pixels                            |
+| 0x02   | Number of segments                                      |
+
+The pixel position is used as a start, and each segment will update the position so the next segment, starts from the end of the last segment.
+
+Then for each segment present :
+
+| Offset | Description                                             |
+|--------|---------------------------------------------------------| 
+| 0x00   | Length A                                                |
+| 0x01   | Length B                                                |
+
+A track segment is 4 pixel wide and 1 pixel high (sections that are vertical only), or 1 pixel wide and 4 pixels high (sections with horizontal movement).
+
+| Length A       | Length B | Description                                                                                   |
+|----------------|----------|-----------------------------------------------------------------------------------------------|
+| ==0            |          | Length B is pixel length of horizontal track (Left->Right)                                    |
+| !=0 (bit 7==0) | ==0      | Length A & 0x7F is pixel height of Vertical Track (Top->Bottom)                               |
+| !=0 (bit 7==1) | ==0      | Length A & 0x7F is pixel height of Vertical Track (Bottom->Top)                               |
+| !=0 (bit 7==0) | !=0      | Length A & 0x7F is pixel width of Diagonal Track (Left-Right Bottom->Top)                     |
+| !=0 (bit 7==1) | !=0      | Length A & 0x7F is pixel width of Diagonal Track (Left-Right Top->Bottom)
+
+#### Tile Row 16
+
+Renders a complete row of tiles at tile row 16.
+
+| Offset | Description                                                          |
+|--------|----------------------------------------------------------------------| 
+| 0x00   | Tile Index (see [Tiles](ZXSpectrum_Rollercoaster_DataFormats#Tiles)) |
+
+If tile index is zero, then this is skipped.
+
+
+### Tiles
+
+Tile data is 8x8 pixels in size (8 bytes since its a bitmap).
+
+When looking up a tile, the address of its data is found by doing 0x7D00 + tile*8.
+
+Some key tile locations :
+
+| Tile Address | Tile Index | Description     |
+|--------------|------------|-----------------|
+| 0x7DC0       | 24         | Coin Bag        |
 
 ### Sprites
 
 TODO
+
