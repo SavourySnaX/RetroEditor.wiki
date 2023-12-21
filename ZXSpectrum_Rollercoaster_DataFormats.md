@@ -4,7 +4,7 @@ _Note - This is based on the the original release and has been reverse engineere
 
 # Level Data
 
-Rollercoaster screens are divided into 4 levels. Each level has a number of screens and there are connections to above/below at the far ends of a level. Each level has a number of screens, and each screen contains platforms and enemies.
+Rollercoaster screens are divided into 4 levels. Each level has a number of screens and there are connections to above/below at the far ends of a level. Each screen contains platforms and enemies.
 
 | Level Number | Number Of Screens | Screen Data Base Address |
 |--------------|-------------------|--------------------------|
