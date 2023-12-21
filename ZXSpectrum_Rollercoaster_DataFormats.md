@@ -81,7 +81,8 @@ A level contains space for 4 pickups (coin bags), each pickup needs 2 bytes to i
 
 | Offset From Screen Start | Description                                                                                |
 |--------------------------|--------------------------------------------------------------------------------------------|
-| 0x31                     | Bits 0-5 = X co-ordinate (pixel co-ordinate/8)  Bit 6 - Unused  Bit 7 - Collected          |                                        | 0x32                     | Y co-ordinate (pixel co-ordinate/8)                                                        |
+| 0x31                     | Bits 0-5 = X co-ordinate (pixel co-ordinate/8)  Bit 6 - Unused  Bit 7 - Collected          |
+| 0x32                     | Y co-ordinate (pixel co-ordinate/8)                                                        |
 
 This table is repeated for 0x33, 0x35, 0x37 which are the offsets for the start of pickups 2,3 and 4.
 
