@@ -268,7 +268,7 @@ The data for a sprite is 15 bytes in size, and is detailed here :
 
 | Offset | Description                                                                     |
 |--------|---------------------------------------------------------------------------------|
-| 0x00   | Flags (see [Sprite Flags](ZXSpectrum_Rollercoaster_DataFormats#Sprite-Flags)    |
+| 0x00   | Flags (see [Sprite Flags](ZXSpectrum_Rollercoaster_DataFormats#Sprite-Flags))   |
 | 0x01   | LoByte of base address of sprites graphics                                      |
 | 0x02   | HiByte of base address of sprites graphics                                      |
 | 0x03   | X position of sprite in pixels                                                  |
