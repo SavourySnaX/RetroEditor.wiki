@@ -221,15 +221,22 @@ The colour attributes are painted with the same rules as for Large tiles ie. if 
 
 ### Sign
 
-A single sign (it doesn't have to be a sign, its a WxH block of tiles with a single colour. 
+A single sign (it doesn't have to be a sign, its a WxH block of tiles with a single colour or a message centered on row 17). 
 
 | Offset | Description                                                          |
 |--------|----------------------------------------------------------------------|
-| 0x00   | Width (bit 7 indicates format - bits 6-0 are width in pixels/8)      |
+| 0x00   | Width (bit 7 indicates type - bits 6-0 are width in pixels/8)      |
 
-TODO-Look at what bit 7=0 means, since its unused, but there is a code path to handle it.
+If Width byte is non 0, then one of two blocks of data will follow, depending on the value of bit 7) :
 
-If Width byte is non 0 and the format bit is set, the following data will be present :
+#### Bit 7 is clear  (centers message on row 17 - begins with "THE ")
+
+| Offset | Description                                                                     |
+|--------|---------------------------------------------------------------------------------|
+| 0x00   | Screen Attribute Byte of Message                                                |
+| 0x01+  | Tile Index (Width count of tiles)                                               |
+
+#### Bit 7 is set  (draws a sign to the game area)
 
 | Offset | Description                                                                     |
 |--------|---------------------------------------------------------------------------------|
@@ -238,7 +245,6 @@ If Width byte is non 0 and the format bit is set, the following data will be pre
 | 0x02   | Column in tile grid (32x18) for first block (0-31 TODO does this wrap?)         |
 | 0x03   | Row in tile grid (32x18) for first block (0-17 TODO does this wrap?)            |
 | 0x04+  | Tile Index (Width*Height count of tiles)                                        |
-
 
 ## Tiles
 
