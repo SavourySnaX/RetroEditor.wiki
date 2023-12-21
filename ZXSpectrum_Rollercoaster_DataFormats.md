@@ -90,16 +90,16 @@ This table is repeated for 0x33, 0x35, 0x37 which are the offsets for the start 
 
 _Note the screen is initially cleared with attribute 0x40 before drawing the platforms_
 
-Platform data consists of consecutive blocks rendered by fixed functions, these are ordered as follows and each block is optional :
+Platform data consists of consecutive blocks rendered by fixed functions, these are ordered as follows and each block is optional (usually indicated by a 0 count) :
 
 | Fixed Function Renderer |
 |-------------------------|
 | [Coaster Track](ZXSpectrum_Rollercoaster_DataFormats#Coaster-Track) |
 | [Tile Row 16](ZXSpectrum_Rollercoaster_DataFormats#Tile-Row-16) |
-| Platforms Vertical      |
-| Platforms Horizontal    |
-| Platforms Diagonal NE   |
-| Platforms Diagonal SE   |
+| [Platforms Vertical](ZXSpectrum_Rollercoaster_DataFormats#Platforms) |
+| [Platforms Horizontal](ZXSpectrum_Rollercoaster_DataFormats#Platforms) |
+| [Platforms Diagonal NE](ZXSpectrum_Rollercoaster_DataFormats#Platforms) |
+| [Platforms Diagonal SE](ZXSpectrum_Rollercoaster_DataFormats#Platforms) |
 | Large Tiles Horizontal  |
 | Large Tiles Vertical    |
 | Attribute byte Block    |
@@ -152,6 +152,24 @@ Renders a complete row of tiles at tile row 16.
 | 0x00   | Tile Index (see [Tiles](ZXSpectrum_Rollercoaster_DataFormats#Tiles)) |
 
 If tile index is zero, then this is skipped.
+
+#### Platforms
+
+Each of the platform styles shares its data format :
+
+| Offset | Description                                                          |
+|--------|----------------------------------------------------------------------|
+| 0x00   | Number of Platforms                                                  |
+
+If number of platforms is non 0, then the following data is repeated for each one :
+
+| Offset | Description                                                               |
+|--------|---------------------------------------------------------------------------|
+| 0x00   | Tile Index (see [Tiles](ZXSpectrum_Rollercoaster_DataFormats#Tiles))      |
+| 0x01   | Screen Attribute byte for tile colour                                     |
+| 0x02   | Length of platform (Direction determined by Platform Data Block Position) |
+| 0x03   | Row in tile grid (32x18) for first tile (0-17 TODO does this wrap?)       |
+| 0x04   | Column in tile grid (32x18) for first tile (0-31 TODO does this wrap?)    |
 
 
 ### Tiles
