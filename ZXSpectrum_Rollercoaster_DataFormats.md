@@ -79,12 +79,11 @@ _If a bit number is present, code has been seen that at least look at its value_
 
 A level contains space for 4 pickups (coin bags), each pickup needs 2 bytes to indicate its location as follows :
 
-| Offset From Screen Start | Pickup Number |Description                                                                                 |
-|--------------------------|---------------|--------------------------------------------------------------------------------------------|
-| 0x31                     | 1             | Bits 0-5 = X co-ordinate (pixel co-ordinate/8)  Bit 6 - Unused  Bit 7 - Collected          |                                        | 0x32                     | 1             | Y co-ordinate (pixel co-ordinate/8)                                                        |
-| 0x33                     | 2             | Bits 0-5 = X co-ordinate (pixel co-ordinate/8)  Bit 6 - Unused  Bit 7 - Collected          |                                        | 0x34                     | 2             | Y co-ordinate (pixel co-ordinate/8)                                                        |
-| 0x35                     | 3             | Bits 0-5 = X co-ordinate (pixel co-ordinate/8)  Bit 6 - Unused  Bit 7 - Collected          |                                        | 0x36                     | 3             | Y co-ordinate (pixel co-ordinate/8)                                                        |
-| 0x37                     | 4             | Bits 0-5 = X co-ordinate (pixel co-ordinate/8)  Bit 6 - Unused  Bit 7 - Collected          |                                        | 0x38                     | 4             | Y co-ordinate (pixel co-ordinate/8)                                                        |
+| Offset From Screen Start | Description                                                                                |
+|--------------------------|--------------------------------------------------------------------------------------------|
+| 0x31                     | Bits 0-5 = X co-ordinate (pixel co-ordinate/8)  Bit 6 - Unused  Bit 7 - Collected          |                                        | 0x32                     | Y co-ordinate (pixel co-ordinate/8)                                                        |
+
+This table is repeated for 0x33, 0x35, 0x37 which are the offsets for the start of pickups 2,3 and 4.
 
 ### Platform Data
 
