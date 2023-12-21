@@ -100,8 +100,8 @@ Platform data consists of consecutive blocks rendered by fixed functions, these 
 | [Platforms Horizontal](ZXSpectrum_Rollercoaster_DataFormats#Platforms) |
 | [Platforms Diagonal NE](ZXSpectrum_Rollercoaster_DataFormats#Platforms) |
 | [Platforms Diagonal SE](ZXSpectrum_Rollercoaster_DataFormats#Platforms) |
-| Large Tiles Horizontal  |
-| Large Tiles Vertical    |
+| [Large Tiles Horizontal](ZXSpectrum_Rollercoaster_DataFormats#Large-Tiles) |
+| [Large Tiles Vertical](ZXSpectrum_Rollercoaster_DataFormats#Large-Tiles) |
 | Attribute byte Block    |
 | Render Sign             |
 
@@ -155,7 +155,7 @@ If tile index is zero, then this is skipped.
 
 ### Platforms
 
-Each of the platform styles shares its data format :
+Each of the platform styles shares its data format, there will be 1 block for each of the platform styles (Vertical,Horizontal,Diagonal NE,Diagonal SE) :
 
 | Offset | Description                                                          |
 |--------|----------------------------------------------------------------------|
@@ -171,6 +171,28 @@ If number of platforms is non 0, then the following data is repeated for each on
 | 0x03   | Row in tile grid (32x18) for first tile (0-17 TODO does this wrap?)       |
 | 0x04   | Column in tile grid (32x18) for first tile (0-31 TODO does this wrap?)    |
 
+### Large Tiles
+
+There are 2 consecutive blocks of large tiles, the first are for consecutive large tiles in a horizontal direction, and the second are for consecutive large tiles in a vertical direction.
+The format is the same for both :
+
+| Offset | Description                                                          |
+|--------|----------------------------------------------------------------------|
+| 0x00   | Number of Large Tile Blocks                                          |
+
+If number of large tiles is non 0, then the following data is repeated for each one :
+
+| Offset | Description                                                                     |
+|--------|---------------------------------------------------------------------------------|
+| 0x00   | LoByte of source Graphics Address (points to rom for some tiles. e.g. caverns   |
+| 0x01   | HiByte of source graphics Address                                               |
+| 0x02   | Bit 7=flipX, Bit 6=flipY, Bits 0-5= num copies to draw (horizontally/vertically)|
+| 0x03   | Width of Large Tile in pixels/8                                                 |
+| 0x04   | Height of Large Tile in pixels                                                  |
+| 0x05   | Screen Attribute byte for colour of large tile                                  |
+
+Large Tiles graphic data is ExclusiveOred with the screen bitmap, and their colour attributes are applied after. Note if the current screen attribute for a location to paint colour to, matches either of the bytes in Screen Data +0x12/+0x13 then the attribute is not overwritten with the colour of the
+large tile.
 
 ## Tiles
 
