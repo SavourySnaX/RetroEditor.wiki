@@ -268,13 +268,13 @@ The data for a sprite is 15 bytes in size, and is detailed here :
 
 | Offset | Description                                                                     |
 |--------|---------------------------------------------------------------------------------|
-| 0x00   | Flags (see [Sprite Flags](ZXSpectrum_Rollercoaster_DataFormats#Sprite-Flags))   |
+| 0x00   | Flags (see [Sprite Flags](ZXSpectrum_Rollercoaster_DataFormats#Sprite-Move-Flags))   |
 | 0x01   | LoByte of base address of sprites graphics                                      |
 | 0x02   | HiByte of base address of sprites graphics                                      |
 | 0x03   | X position of sprite in pixels                                                  |
 | 0x04   | Y position of sprite in pixels                                                  |
 | 0x05   | Screen Attribute byte for sprite colour - If == 0x63 then no colour used        |
-| 0x06   | Animation Flags (see [Sprite Animation Flags](ZXSpectrum_Rollercoaster_DataFormats#Sprite-Animation-Flags)) |
+| 0x06   | Frame Limit / Animation Flags (see [Sprite Animation Flags](ZXSpectrum_Rollercoaster_DataFormats#Sprite-Animation-Flags)) |
 | 0x07   | Current Frame                                                                   |
 | 0x08   | Width in pixels/8                                                               |
 | 0x09   | Height in pixels                                                                |
@@ -286,29 +286,27 @@ The data for a sprite is 15 bytes in size, and is detailed here :
 
  Sprite graphics for a frame are done by _Current Frame * frame offset + base address_.
 
-### Sprite Flags
+### Sprite Move Flags
 
-| Bit (7==MSB) | Description                                  |
-|--------------|----------------------------------------------|
-| 0            | Stop Movement                                |
-| 3            | Half Speed (1 pixel vs 2?)                   |
-| 4            | Move Horizontally (defaults to vertical)     |
+| Bit (7==MSB) | Description                                                    |
+|--------------|----------------------------------------------------------------|
+| 0            | Stop Movement / Still Animates                                 |
+| 2            | Copy attribute to floor specific values (might be danger flag) |
+| 3            | If set, updates occur less frequently (half speed?)            |
+| 4            | Move Horizontally right-left 2 pixels per move (RangeA) *      |
+| 5            | Moving Horizontally left-right 2 pixels per move (RangeB) *    |
+| 6            | Moving Vertically top-bottom 2 pixels per move (RangeB) *      |
+| 7            | Moving Vertically bottom-top 2 pixels per move (RangeA) *      |
+
+* - toggled by engine when reaching limit
 
 _If a bit number is present, code has been seen that at least look at its value_
 
 ### Sprite Animation Flags
 
-Engine only really supports 2 frames of animation (todo look into animation update)
+If the sprite is static (RangeA and RangeB are both 0), then this byte is just max frame value.
 
-| Bit (7==MSB) | Description                                  |
-|--------------|----------------------------------------------|
-| 0            | Moving Right/Down Frame Count LSB            |
-| 1            | Moving Left/Up Frame Count LSB               |
-| 2            | Moving Right/Down (breaks frame counter)     |
-| 3            | Moving Left/Up (breaks frame counter)        |
-| 4            | Moving Right/Down (breaks frame count)       |
-| 5            | Moving Left/Up (breaks frame count)          |
-| 6            | Unknown (TODO)                               |
-| 7            | Unknown (TODO)                               |
+If the MSB (bit 7) is set, then the value & 0x3F is the max frame value.
 
-_If a bit number is present, code has been seen that at least look at its value_
+Otherwise, it should be considered bit 0 acts as frame max, bit 1 is direction flag I think.
+
