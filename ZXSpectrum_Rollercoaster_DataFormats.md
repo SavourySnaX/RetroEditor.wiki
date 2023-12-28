@@ -280,7 +280,7 @@ The data for a sprite is 15 bytes in size, and is detailed here :
 | 0x09   | Height in pixels                                                                |
 | 0x0A   | LoByte of frame offset                                                          |
 | 0x0B   | HiByte of frame offset                                                          |
-| 0x0C   | Unknown (TODO)                                                                  |
+| 0x0C   | Anim Delay Mask (Anded with counter, and sprite frame updated if result 0)      |
 | 0x0D   | Range A (sprite moves between these values if both are non 0? )                 |
 | 0x0E   | Range B (sprite moves between these values if both are non 0? )                 |
 
