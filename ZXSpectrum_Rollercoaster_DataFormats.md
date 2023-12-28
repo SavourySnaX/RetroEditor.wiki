@@ -293,8 +293,8 @@ The data for a sprite is 15 bytes in size, and is detailed here :
 | 0            | Stop Movement / Still Animates                                 |
 | 2            | Copy attribute to floor specific values (might be danger flag) |
 | 3            | If set, updates occur less frequently (half speed?)            |
-| 4            | Move Horizontally right-left 2 pixels per move (RangeA) *      |
-| 5            | Moving Horizontally left-right 2 pixels per move (RangeB) *    |
+| 4            | Move Horizontally left-right 2 pixels per move (RangeA) *      |
+| 5            | Moving Horizontally right-left 2 pixels per move (RangeB) *    |
 | 6            | Moving Vertically top-bottom 2 pixels per move (RangeB) *      |
 | 7            | Moving Vertically bottom-top 2 pixels per move (RangeA) *      |
 
