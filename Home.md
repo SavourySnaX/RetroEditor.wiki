@@ -6,6 +6,7 @@
 
 * [Jet Set Willy 48K](ZXSpectrum_JetSetWilly48_DataFormats) - To Document
 * [Rollercoaster](ZXSpectrum_Rollercoaster_DataFormats) - In Progress
+* [Fairlight](ZXSpectrum_Fairlight_DataFormats) - In Progress
 
 ### Sega Genesis/Megadrive
 
